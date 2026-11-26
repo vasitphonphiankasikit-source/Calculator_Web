@@ -290,7 +290,7 @@ th{
 <input id="currencyFrom" placeholder="From" value="USD">
 <input id="currencyUnit" placeholder="To" value="THB">
 <button onclick="fetchRateUSDtoTHB()">แปลงสกุลเงิน</button>
-<p style="font-size: 3.0em;" class="result" id="currencyResult1"></p>
+<p style="font-size: 2.0em;" class="result" id="currencyResult1"></p>
 <p>
     ตัวอย่างลิสต์รหัสสกุลเงินที่ใช้ได้ (Currency Codes) มีดังนี้:
     <br>USD - US Dollar
@@ -465,7 +465,7 @@ let currency= currencyUnit.value || "THB";
 let r=data.rates[currency];
 let totalRate = r * (num.value || 1);
 if(r){
-currencyResult1.innerHTML=`${num.value || 1} ${currencyUnitFrom.value} = <span style="font-size: 1.5em;">${totalRate.toFixed(2)}</span> ${currency} `;
+currencyResult1.innerHTML=`${num.value || 1} ${currencyUnitFrom.value} = <span style="font-size: 2.5em;">${totalRate.toFixed(2)}</span> ${currency} `;
 rate.value=r.toFixed(2);
 }else{
 currencyResult1.innerHTML=`<span style="font-family: 'HarmonyOS Sans', sans-serif;">Currency code not found</span>`;
