@@ -9,7 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/alarm-clock" rel="stylesheet">
+
 <style>
+   @import url('https://fonts.cdnfonts.com/css/alarm-clock');
 body{
    margin:0;
    font-family:'Kanit',sans-serif;
@@ -66,14 +69,14 @@ select{
    border:none;
 }
 .result span{
-   font-family: 'HarmonyOS Sans',sans-serif;
+   font-family: 'alarm clock',monospace;
    font-size:2.75em;
    font-weight:600;
    display:block;
 }
 
 .clock{
-   font-family: 'HarmonyOS Sans',monospace;
+   font-family: 'alarm clock',monospace;
    font-size: 2.0em;
    text-align: center;
    margin-bottom: 0px;
@@ -86,7 +89,7 @@ h1{
 }
 /* Calculator */
 .calc-display{
-   font-family: 'HarmonyOS Sans',monospace;
+   font-family: 'alarm clock',monospace;
    width:93%;
    text-align:right;
    font-size:2.50em;
@@ -102,7 +105,7 @@ h1{
    gap:10px;
 }
 .calc button{
-   font-family: 'HarmonyOS Sans',sans-serif;
+   font-family: 'alarm clock',monospace;
    padding:10px;
    font-size:28px;
    transition:all 0.15s ease;
@@ -115,7 +118,7 @@ h1{
 
 /* Quiz */
 .question{
-   font-family: 'HarmonyOS Sans',sans-serif;
+   font-family: 'alarm clock',monospace;
    font-size:2.65em;
    text-align:center;
    margin:15px 0;
@@ -164,7 +167,7 @@ th{
    background-color:rgba(255,255,255,0.1);
 }
 .bigNumber{
-   font-family: 'HarmonyOS Sans',sans-serif;
+   font-family: 'alarm clock',sans-serif;
    font-size:2.65em;
    text-align: center;
    font-weight:600;
@@ -278,7 +281,7 @@ th{
 <input id="randomMin" placeholder="Min" value="1">
 <input id="randomMax" placeholder="Max" value="100">
 <button onclick="generateRandom()">สุ่มเลข</button>
-<div style="font-size: 3.0em; font-family: 'HarmonyOS Sans', sans-serif; font-weight:600;" class="result" id="randomResult"></div>
+<div style="font-size: 3.0em; font-family: 'alarm clock', sans-serif; font-weight:600;" class="result" id="randomResult"></div>
 </div>
 
 
