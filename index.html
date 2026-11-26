@@ -465,7 +465,7 @@ let currency= currencyUnit.value || "THB";
 let r=data.rates[currency];
 let totalRate = r * (num.value || 1);
 if(r){
-currencyResult1.innerHTML=`${num.value || 1} ${currencyUnitFrom.value} = <span style="font-size: 1.5em;">${totalRate.toFixed(2)} ${currency}</span> `;
+currencyResult1.innerHTML=`${num.value || 1} ${currencyUnitFrom.value} = <span style="font-size: 1.5em;">${totalRate.toFixed(2)}</span> ${currency} `;
 rate.value=r.toFixed(2);
 }else{
 currencyResult1.innerHTML=`<span style="font-family: 'HarmonyOS Sans', sans-serif;">Currency code not found</span>`;
