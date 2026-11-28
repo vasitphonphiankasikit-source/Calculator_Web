@@ -16,7 +16,7 @@
 body{
    margin:0;
    font-family:'Kanit',sans-serif;
-   background:linear-gradient(135deg,#0d2010,#20473c);
+   background:linear-gradient(135deg,#000000,#000000);
    color:#fff;
 }
 .container{
@@ -39,7 +39,7 @@ button{
    font-size: 16px;
    padding:10px 14px;
    border-radius:12px;
-   background:#047b75;
+   background:#021c1b;
    color:white;
    cursor:pointer;
 }
@@ -48,8 +48,8 @@ button{
 input{
    font-family: 'Kanit',monospace;
    font-size: 1.25em;
-   color: #00e676;
-   background-color: #083d34;
+   color: hsl(151, 100%, 45%);
+   background-color: #081513;
    width:90%;
    padding:12px;
    margin:8px 0;
@@ -61,7 +61,7 @@ select{
    font-size: large;
    font-size: 1.25em;
    color: #00e676;
-   background-color: #083d34;
+   background-color: #081513;
    width:95.9%;
    padding:12px;
    margin:8px 0;
@@ -126,6 +126,7 @@ h1{
 
 
 /* BMI */
+.toolow{color:#0088ff}
 .normal{color:#00e676;}
 .warning{color:#ff9800;}
 .danger{
@@ -161,14 +162,14 @@ th, td{
    font-family: 'Kanit',sans-serif;
    font-size: 1.25em;
    padding:10px;
-   text-align:left;
+   text-align:center;
 }
 th{
    background-color:rgba(255,255,255,0.1);
 }
 .bigNumber{
    font-family: 'alarm clock',sans-serif;
-   font-size:3.80em;
+   font-size:3.50em;
    text-align: center;
    font-weight:300;
    color:#ffffff;
@@ -343,7 +344,7 @@ document.getElementById(id).classList.add('active');
 
 function updateClock() {
     const now = new Date();
-    let date = now.toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' });
+    let date = now.toLocaleDateString('th', { day: '2-digit', month: '2-digit', year: 'numeric' });
     let hours = String(now.getHours()).padStart(2, '0');
     let minutes = String(now.getMinutes()).padStart(2, '0');
     let seconds = String(now.getSeconds()).padStart(2, '0');
@@ -446,7 +447,7 @@ function calcBMI(){
 let bmi=weight.value/((height.value/100)**2);
 let cls="normal";
 let text="Normal";
-if(bmi<18.5){cls="warning"; text="น้ำหนักต่ำ";}
+if(bmi<18.5){cls="toolow"; text="น้ำหนักต่ำ";}
 else if(bmi<25){text="น้ำหนักปกติ";}
 else if(bmi<30){cls="warning"; text="น้ำหนักเกิน";}
 else{cls="danger"; text="อ้วนเกินไป";}
