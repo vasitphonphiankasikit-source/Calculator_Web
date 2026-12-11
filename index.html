@@ -47,7 +47,7 @@ button{
 .page.active{display:block;}
 input{
    font-family: 'alarm clock','Kanit',monospace;
-   font-size: 1.55em;
+   font-size: 2.05em;
    color: hsl(151, 100%, 45%);
    background-color: #081513;
    width:90%;
@@ -59,7 +59,7 @@ input{
 select{
    font-family: 'Kanit',monospace;
    font-size: large;
-   font-size: 1.25em;
+   font-size: 1.55em;
    color: #00e676;
    background-color: #081513;
    width:95.9%;
@@ -176,7 +176,7 @@ th{
 }
 .bigNumber{
    font-family: 'alarm clock','DSEG7-Classic','Kanit',monospace;
-   font-size:4.50em;
+   font-size:5.50em;
    text-align: center;
    font-weight:400;
    letter-spacing: 0.02em;
@@ -228,14 +228,14 @@ th{
 
 <div id="electric" class="page">
 
-<input id="watt" inputmode="numeric" placeholder="กำลังไฟฟ้า (W)">
-<input id="hour" inputmode="numeric" placeholder="ชั่วโมงการใช้งานต่อวัน">
-<input id="day" inputmode="numeric" placeholder="จำนวนวันใช้งานต่อเดือน">
+<input id="watt" inputmode="text" placeholder="กำลังไฟฟ้า (W)">
+<input id="hour" inputmode="text" placeholder="ชั่วโมงการใช้งานต่อวัน">
+<input id="day" inputmode="text" placeholder="จำนวนวันใช้งานต่อเดือน">
 <select id="currency">
 <option value="฿">THB (฿)</option>
 <option value="$">USD ($)</option>
 </select>
-<input id="rateElectric" inputmode="numeric" placeholder="อัตราค่าไฟฟ้า (บาท/หน่วย)" value="3.95">
+<input id="rateElectric" inputmode="text" placeholder="อัตราค่าไฟฟ้า (บาท/หน่วย)" value="3.95">
 <button onclick="calcElectric()">คำนวณ</button>
 <div class="result" id="electricResult"></div>
 </div>
@@ -385,12 +385,23 @@ let unitMonth=unitDay*d;
 let costDay=unitDay*rateElectric.value;
 let costMonth=unitMonth*rateElectric.value;
 
-
-electricResult.innerHTML=
+// When input isn't number 
+if(isNaN(unitDay) || isNaN(unitMonth) || isNaN(costDay) || isNaN(costMonth)){
+    electricResult.innerHTML="<span style='color: red; font-family: \"Kanit\", sans-serif;'>กรุณากรอกตัวเลขที่ถูกต้อง</span>";
+    return;
+}
+else if(w=="" || h=="" || d=="" || rateElectric.value==""){
+    electricResult.innerHTML="<span style='color: red; font-family: \"Kanit\", sans-serif;'>กรุณากรอกข้อมูลให้ครบก่อนโว้ย</span>";
+    return;
+}
+else{
+ electricResult.innerHTML=
 `หน่วยต่อวัน <span>${unitDay.toFixed(2)}</span>
 หน่วยต่อเดือน <span>${unitMonth.toFixed(2)}</span>
-รวม 1 วัน <span>${currency.value}  ${costDay.toFixed(2)}</span>
-รวม 1 เดือน <span>${currency.value}  ${costMonth.toFixed(2)}</span>`;
+รวม 1 วัน (${currency.value})<span>${costDay.toFixed(2)}</span>
+รวม 1 เดือน (${currency.value})<span>${costMonth.toFixed(2)}</span>`;  
+}
+
 }
 // Random number mode
 function generateRandom(){
