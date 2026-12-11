@@ -183,6 +183,24 @@ th{
    font-style: normal;
    color:#ffffff;
 }
+.oilNumber{
+   font-family: 'alarm clock','DSEG7-Classic','Kanit',monospace;
+   font-size:4.50em;
+   text-align: center;
+   font-weight:400;
+   letter-spacing: 0.02em;
+   font-style: normal;
+   color:#00fc82;
+}
+.goldNumber{
+   font-family: 'alarm clock','DSEG7-Classic','Kanit',monospace;
+   font-size:3.50em;
+   text-align: center;
+   font-weight:400;
+   letter-spacing: 0.02em;
+   font-style: normal;
+   color:#ffd700;
+}
 
 
 </style>
@@ -502,43 +520,43 @@ try {
     </tr>
     <tr>
         <td>${pttPrices.gasoline_95.name}</td>
-        <td class="bigNumber">${pttPrices.gasoline_95.price}</td>
+        <td class="oilNumber">${pttPrices.gasoline_95.price}</td>
     </tr>
     <tr>
         <td>${pttPrices.gasohol_95.name}</td>
-        <td class="bigNumber">${pttPrices.gasohol_95.price}</td>
+        <td class="oilNumber">${pttPrices.gasohol_95.price}</td>
     </tr>
     <tr>
         <td>${pttPrices.gasohol_91.name}</td>
-        <td class="bigNumber">${pttPrices.gasohol_91.price}</td>
+        <td class="oilNumber">${pttPrices.gasohol_91.price}</td>
     </tr>
     <tr>
         <td>${pttPrices.gasohol_e20.name}</td>
-        <td class="bigNumber">${pttPrices.gasohol_e20.price}</td>
+        <td class="oilNumber">${pttPrices.gasohol_e20.price}</td>
     </tr>
     <tr>
         <td>${pttPrices.gasohol_e85.name}</td>
-        <td class="bigNumber">${pttPrices.gasohol_e85.price}</td>
+        <td class="oilNumber">${pttPrices.gasohol_e85.price}</td>
     </tr>
     <tr>
         <td>${pttPrices.diesel.name}</td>
-        <td class="bigNumber">${pttPrices.diesel.price}</td>
+        <td class="oilNumber">${pttPrices.diesel.price}</td>
     </tr>
     <tr>
         <td>${pttPrices.premium_diesel.name}</td>
-        <td class="bigNumber">${pttPrices.premium_diesel.price}</td>
+        <td class="oilNumber">${pttPrices.premium_diesel.price}</td>
     </tr>
     <tr>
         <td>${pttPrices.diesel_b20.name}</td>
-        <td class="bigNumber">${pttPrices.diesel_b20.price}</td>
+        <td class="oilNumber">${pttPrices.diesel_b20.price}</td>
     </tr>
     <tr>
         <td>${pttPrices.superpower_gasohol_95.name}</td>
-        <td class="bigNumber">${pttPrices.superpower_gasohol_95.price}</td>
+        <td class="oilNumber">${pttPrices.superpower_gasohol_95.price}</td>
     </tr>
     <tr>
         <td>${pttPrices.ngv.name}</td>
-        <td class="bigNumber">${pttPrices.ngv.price}</td>
+        <td class="oilNumber">${pttPrices.ngv.price}</td>
     </tr>
 </table>
             `;
@@ -569,10 +587,17 @@ function goldPrice(){
 fetch('https://api.chnwt.dev/thai-gold-api/latest')
 .then(res=>res.json())
 .then(data=>{
+   // 59,000.00 ---> 59000.00
 let goldBuy = data.response.price.gold.buy;
 let goldSell = data.response.price.gold.sell;
 let goldBarBuy = data.response.price.gold_bar.buy;
 let goldBarSell = data.response.price.gold_bar.sell;
+
+let goldBuy_withoutComma = goldBuy.replace(/,/g, '');
+let goldSell_withoutComma = goldSell.replace(/,/g, '');
+let goldBarBuy_withoutComma = goldBarBuy.replace(/,/g, '');
+let goldBarSell_withoutComma = goldBarSell.replace(/,/g, '');
+
 goldResult.innerHTML = `
 <p style="font-size: 1.65em;">ราคาทองคำ อัพเดทเมื่อ ${data.response.update_date} ${data.response.update_time}</p>
 <p>อ้างอิง: <a href="https://www.goldtraders.or.th/" target="_blank" style="color:#00e676;">Gold Traders Association</a></p>
@@ -584,19 +609,19 @@ goldResult.innerHTML = `
     </tr>
     <tr>
         <td>ทองคำแท่ง ซื้อ</td>
-        <td class="bigNumber">${goldBarBuy}</td>
+        <td class="goldNumber">${goldBarBuy_withoutComma}</td>
     </tr>
     <tr>
         <td>ทองคำแท่ง ขาย</td>
-        <td class="bigNumber">${goldBarSell}</td>
+        <td class="goldNumber">${goldBarSell_withoutComma}</td>
     </tr>
      <tr>
         <td>ทองคำ ซื้อ</td>
-        <td class="bigNumber">${goldBuy}</td>
+        <td class="goldNumber">${goldBuy_withoutComma}</td>
     </tr>
     <tr>
         <td>ทองคำ ขาย</td>
-        <td class="bigNumber">${goldSell}</td>
+        <td class="goldNumber">${goldSell_withoutComma}</td>
     </tr>
 </table>
 `;
