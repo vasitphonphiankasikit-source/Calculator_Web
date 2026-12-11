@@ -71,14 +71,18 @@ select{
 .result span{
    font-family: 'DSEG7-Classic','alarm clock',monospace;
    font-size:3.4em;
-   font-weight:300;
+   font-weight:400;
+   letter-spacing: 0.06em;
+   font-style: italic;
    display:block;
 }
 
 .clock{
    font-family: 'DSEG7-Classic','alarm clock',monospace;
    font-size: 3.0em;
+   font-weight: 400;
    text-align: center;
+   font-style: italic;
    margin-bottom: 0px;
    color: #f1f1f1;
 }
@@ -89,13 +93,15 @@ h1{
 }
 /* Calculator */
 .calc-display{
-   font-family: 'DSEG7-Classic','alarm clock',monospace;
+   font-family: 'DSEG7-Classic','Kanit','alarm clock',monospace;
    width:93%;
    text-align:right;
-   font-size:4.00em;
-   font-weight:300;
+   font-size:3.00em;
+   font-weight:400;
+   letter-spacing: 0.12em;
    padding:15px;
    margin-bottom:10px;
+   font-style: italic;
    border-radius:12px;
    background:rgba(255,255,255,0.1);
 }
@@ -168,10 +174,12 @@ th{
    background-color:rgba(255,255,255,0.1);
 }
 .bigNumber{
-   font-family: 'alarm clock',sans-serif;
+   font-family: 'DSEG7-Classic','Kanit','alarm clock',monospace;
    font-size:3.50em;
    text-align: center;
-   font-weight:300;
+   font-weight:400;
+   letter-spacing: 0.12em;
+   font-style: italic;
    color:#ffffff;
 }
 
@@ -188,8 +196,8 @@ th{
 
 
 <div class="menu">
-<button onclick="show('electric')">คำนวณค่าไฟ</button>
 <button onclick="show('calc')">เครื่องคิดเลข</button>
+<button onclick="show('electric')">คำนวณค่าไฟ</button>
 <button onclick="show('quiz')">เกมโจทย์</button>
 <button onclick="show('bmi')">คำนวณ BMI</button>
 <button onclick="show('random')">สุ่มเลข</button>
@@ -199,7 +207,7 @@ th{
 </div>
 
 
-<div id="electric" class="page active">
+<div id="electric" class="page">
 
 <input id="watt" inputmode="numeric" placeholder="กำลังไฟฟ้า (W)">
 <input id="hour" inputmode="numeric" placeholder="ชั่วโมงการใช้งานต่อวัน">
@@ -214,7 +222,7 @@ th{
 </div>
 
 
-<div id="calc" class="page">
+<div id="calc" class="page active">
 <div id="display" class="calc-display">0</div>
 
 
@@ -282,7 +290,7 @@ th{
 <input id="randomMin" placeholder="Min" value="1">
 <input id="randomMax" placeholder="Max" value="100">
 <button onclick="generateRandom()">สุ่มเลข</button>
-<div style="font-size: 4.0em; font-family: 'alarm clock', sans-serif; font-weight:300;" class="result" id="randomResult"></div>
+<div style="font-size: 6.0em; font-family: 'DSEG7-Classic','Kanit','alarm clock',monospace; font-weight:400; letter-spacing: 0.12em; font-style: italic;" class="result" id="randomResult"></div>
 </div>
 
 
